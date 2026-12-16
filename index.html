@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meridian Clinic Media — Done-for-you social content for wellness clinics</title>
+  <meta name="description" content="Monthly ready-to-post social content for cash-pay wellness clinics and medspas. Pay upfront, share your clinic details, and receive a pack you can publish the same day.">
+  <meta name="theme-color" content="#0F1D2E">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <meta property="og:image" content="https://www.meridianclinicmedia.com/assets/meridian-stacked-navy-card.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,480;9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F3EEE4;
+      --paper-deep: #E8E0D2;
+      --card: #FBF8F2;
+      --ink: #171410;
+      --muted: #5A544A;
+      --line: #D6CDBE;
+      --pine: #1F4A3E;
+      --pine-deep: #16362E;
+      --pine-soft: #2C6A58;
+      --copper: #9C4E28;
+      --copper-hover: #7E3D1F;
+      --white: #FFFcf7;
+      --radius: 18px;
+      --shadow: 0 18px 40px rgba(23, 20, 16, 0.08);
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Instrument Sans", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+      font-size: 1.0625rem;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--pine); }
+    .wrap { width: min(var(--max), calc(100% - 2.5rem)); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(243, 238, 228, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(214, 205, 190, 0.7);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .logo-img { height: 52px; width: auto; display: block; }
+    @media (max-width: 600px) { .logo-img { height: 42px; } }
+    .foot-logo { height: 40px; width: auto; display: block; margin-bottom: .6rem; }
+    .mark {
+      width: 34px;
+      height: 34px;
+      flex: none;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: var(--copper);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.98rem;
+      padding: 0.8rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .btn:hover { background: var(--copper-hover); }
+    .btn:focus-visible, .nav-links a:focus-visible, .text-link:focus-visible {
+      outline: 3px solid var(--pine-soft);
+      outline-offset: 3px;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--pine-deep);
+      border-color: var(--line);
+    }
+    .btn-ghost:hover { background: var(--paper-deep); }
+    .btn-pine { background: var(--pine); }
+    .btn-pine:hover { background: var(--pine-deep); }
+
+    .hero { padding: 4.5rem 0 4.25rem; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--pine);
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 1.4rem;
+      height: 1px;
+      background: var(--pine);
+    }
+    h1, h2, h3, .price {
+      font-family: Fraunces, Georgia, serif;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      font-weight: 600;
+    }
+    h1 {
+      font-size: clamp(2.3rem, 5.2vw, 4.15rem);
+      margin-bottom: 1.15rem;
+      max-width: 14ch;
+    }
+    .lede {
+      font-size: 1.16rem;
+      color: var(--muted);
+      max-width: 38rem;
+      margin-bottom: 1.8rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .fine {
+      margin-top: 1.15rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .hero-panel {
+      background: var(--pine);
+      color: var(--white);
+      border-radius: 28px;
+      padding: 2rem 1.8rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      right: -60px;
+      bottom: -80px;
+      border: 1px solid rgba(255, 252, 247, 0.12);
+      border-radius: 50%;
+    }
+    .hero-panel h2 {
+      font-size: 1.55rem;
+      margin-bottom: 1.2rem;
+      max-width: 16ch;
+    }
+    .pack-list { list-style: none; display: grid; gap: 0.85rem; }
+    .pack-list li {
+      display: grid;
+      grid-template-columns: 1.4rem 1fr;
+      gap: 0.7rem;
+      font-size: 0.98rem;
+      color: rgba(255, 252, 247, 0.92);
+    }
+    .tick {
+      width: 1.25rem;
+      height: 1.25rem;
+      margin-top: 0.15rem;
+    }
+
+    section { padding: 4.25rem 0; }
+    .section-head { max-width: 38rem; margin-bottom: 2.2rem; }
+    h2 { font-size: clamp(1.85rem, 3.4vw, 2.7rem); margin-bottom: 0.7rem; }
+    .section-head p { color: var(--muted); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.45rem 1.35rem 1.5rem;
+    }
+    .num {
+      font-family: Fraunces, Georgia, serif;
+      color: var(--copper);
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+    }
+    .card h3 { font-size: 1.28rem; margin-bottom: 0.55rem; }
+    .card p { color: var(--muted); font-size: 0.98rem; }
+
+    .pricing { background: linear-gradient(180deg, var(--paper-deep) 0%, var(--paper) 100%); }
+    .plans {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+    .plan {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 1.8rem 1.6rem;
+    }
+    .plan.featured {
+      background: var(--pine-deep);
+      border-color: var(--pine-deep);
+      color: var(--white);
+    }
+    .plan.featured p, .plan.featured li { color: rgba(255, 252, 247, 0.88); }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--pine);
+      margin-bottom: 0.7rem;
+    }
+    .plan.featured .tag { color: #E8C9B0; }
+    .price { font-size: 3rem; }
+    .price span {
+      font-family: "Instrument Sans", sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--muted);
+    }
+    .plan.featured .price span { color: rgba(255, 252, 247, 0.7); }
+    .plan-lead { margin: 0.7rem 0 1.1rem; color: var(--muted); }
+    .features { list-style: none; display: grid; gap: 0.55rem; margin-bottom: 1.4rem; }
+    .features li { padding-left: 1.15rem; position: relative; }
+    .features li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62rem;
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background: var(--copper);
+    }
+    .plan.featured .features li::before { background: #E8C9B0; }
+    .billing-note {
+      margin-top: 1.4rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .included { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+    .include h3 { font-size: 1.2rem; margin-bottom: 0.45rem; }
+
+    .cta-band {
+      background: var(--ink);
+      color: var(--white);
+      border-radius: 28px;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .cta-band h2 { max-width: 18ch; margin: 0 auto 0.8rem; }
+    .cta-band p {
+      max-width: 36rem;
+      margin: 0 auto 1.5rem;
+      color: rgba(255, 252, 247, 0.78);
+    }
+    .cta-band .btn { background: var(--copper); }
+
+    footer {
+      padding: 2.4rem 0 2.8rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    .foot a { color: var(--pine-deep); text-decoration: none; font-weight: 500; }
+    .foot a:hover { text-decoration: underline; }
+    .legal { max-width: 36rem; }
+
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.1rem;
+      align-items: stretch;
+    }
+    .shot {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 0.7rem 0.7rem 1.1rem;
+      box-shadow: 0 10px 28px rgba(23, 20, 16, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+    .shot-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 0.35rem 0.4rem 0.7rem;
+    }
+    .shot-label span:first-child { min-width: 0; }
+    .shot-label span:last-child { white-space: nowrap; flex-shrink: 0; }
+    .mock {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      isolation: isolate;
+    }
+    .mock-art, .mock-leaves {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+    .mock-inner {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.15rem 1.1rem 1.05rem;
+    }
+    .mock-kicker {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+    }
+    .mock-title {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+      margin-bottom: 0.5rem;
+    }
+    .mock-sub {
+      font-size: 0.9rem;
+      line-height: 1.45;
+      max-width: 28ch;
+    }
+    .mock-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-top: 1.15rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid currentColor;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .dots {
+      display: flex;
+      gap: 0.3rem;
+      margin-top: 0.8rem;
+    }
+    .dots i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.35;
+      display: block;
+    }
+    .dots i.on { opacity: 1; }
+
+    .mock-edu {
+      background: linear-gradient(180deg, #163835 0%, #0E2F2D 58%, #0B2422 100%);
+      color: #F6F0E6;
+    }
+    .mock-edu .mock-kicker { color: #E4C9A8; }
+    .mock-edu .mock-sub { color: rgba(246, 240, 230, 0.82); }
+    .mock-edu .mock-foot { border-top-color: rgba(246, 240, 230, 0.22); color: #E4C9A8; }
+
+    .mock-season {
+      background: linear-gradient(180deg, #F4EBDD 0%, #E9D8C0 100%);
+      color: #2C2118;
+    }
+    .mock-season .mock-kicker { color: #8A4B2A; }
+    .mock-season .mock-sub { color: #5A4636; }
+    .mock-season .mock-foot { border-top-color: rgba(44, 33, 24, 0.18); color: #8A4B2A; }
+    .mock-cta {
+      display: inline-block;
+      margin-top: 0.85rem;
+      background: #8A4B2A;
+      color: #F7F1E6;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.45rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .mock-reel {
+      aspect-ratio: auto;
+      min-height: 0;
+      background: #14110E;
+      color: #F6F0E6;
+      display: flex;
+      flex-direction: column;
+      padding: 0.85rem 0.75rem 0.9rem;
+    }
+    .beats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+      flex: 1;
+    }
+    .beat {
+      background: #1C1915;
+      border: 1px solid rgba(246, 240, 230, 0.1);
+      border-radius: 10px;
+      padding: 0.6rem 0.45rem 0.55rem;
+      display: flex;
+      flex-direction: column;
+      min-height: 13.5rem;
+    }
+    .beat-time {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #E4C9A8;
+      margin-bottom: 0.45rem;
+    }
+    .beat h4 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.35rem;
+    }
+    .beat p {
+      font-size: 0.68rem;
+      line-height: 1.4;
+      color: rgba(246, 240, 230, 0.75);
+    }
+    .reel-caption {
+      margin-top: 0.7rem;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: rgba(246, 240, 230, 0.88);
+    }
+    .reel-caption strong { color: #E4C9A8; font-weight: 600; }
+
+    .shot-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+      padding: 0.8rem 0.4rem 0.1rem;
+    }
+
+
+    .shot-player {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #14110E;
+      width: 100%;
+    }
+    .shot-player-16x9 { aspect-ratio: 16 / 9; }
+    .shot-player-1x1 { aspect-ratio: 1 / 1; }
+    .shot-player video {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .email-preview {
+      margin-top: 1.1rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(23, 20, 16, 0.05);
+    }
+    .email-chrome {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.75rem 1rem;
+      background: #EFE8DB;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .win-dots { display: flex; gap: 0.35rem; }
+    .win-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #C9BBA8;
+      display: block;
+    }
+    .email-meta {
+      padding: 1.05rem 1.25rem 0.9rem;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.92rem;
+    }
+    .email-meta div { display: grid; grid-template-columns: 5.2rem 1fr; gap: 0.6rem; }
+    .email-meta dt, .email-k {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .email-subject { font-weight: 600; color: var(--ink); }
+    .email-body {
+      padding: 1.15rem 1.25rem 1.3rem;
+      color: var(--ink);
+      max-width: 42rem;
+    }
+    .email-body p { margin-bottom: 0.85rem; color: var(--muted); }
+    .email-body p:first-child { color: var(--ink); }
+    .email-signoff { margin-top: 0.4rem; }
+    .email-signoff strong { color: var(--ink); font-weight: 600; }
+    .gallery-fine {
+      margin-top: 1.2rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 46rem;
+    }
+
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .hero, section { padding: 3rem 0; }
+      .hero-grid, .steps, .plans, .included, .gallery-grid { grid-template-columns: 1fr; }
+      h1 { max-width: none; }
+      .hero-panel { order: 1; }
+      .mock, .shot-player { max-width: 26rem; margin: 0 auto; width: 100%; }
+      .beats { min-height: 12rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#top" aria-label="Meridian Clinic Media home">
+        <img class="logo-img" src="assets/meridian-horizontal-on-light.svg" alt="Meridian Clinic Media" width="178" height="63">
+      </a>
+      <ul class="nav-links">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#sample-work">Sample work</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#included">What’s included</a></li>
+      </ul>
+      <a class="btn" href="mailto:hello@meridianclinicmedia.com?subject=Free%20Custom%20Sample%20Request">Request a sample</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">For cash-pay clinics &amp; medspas</p>
+          <h1>Done-for-you monthly social content for cash-pay wellness clinics &amp; medspas</h1>
+          <p class="lede">Ready-to-post graphics, short videos, and ad copy — written in your clinic’s voice, for your devices. You pay upfront. We deliver the pack. You stay with patients.</p>
+          <div class="hero-actions">
+            <a class="btn" href="mailto:hello@meridianclinicmedia.com?subject=Free%20Custom%20Sample%20Request">Request a Free Custom Sample</a>
+            <a class="btn btn-ghost" href="#how">See how it works</a>
+          </div>
+          <p class="fine">One free custom sample first. Monthly packs are produced only after upfront payment.</p>
+        </div>
+        <aside class="hero-panel" aria-label="What arrives each month">
+          <h2>A pack you can publish the same day</h2>
+          <ul class="pack-list">
+            <li>
+              <svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="#E8C9B0" stroke-width="1.4"/><path d="M6 10.2 8.6 13l5.4-6" fill="none" stroke="#E8C9B0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Branded social graphics and captions
+            </li>
+            <li>
+              <svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="#E8C9B0" stroke-width="1.4"/><path d="M6 10.2 8.6 13l5.4-6" fill="none" stroke="#E8C9B0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Short-form video scripts ready to shoot or voice over
+            </li>
+            <li>
+              <svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="#E8C9B0" stroke-width="1.4"/><path d="M6 10.2 8.6 13l5.4-6" fill="none" stroke="#E8C9B0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Meta and Nextdoor ad-copy templates
+            </li>
+            <li>
+              <svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="#E8C9B0" stroke-width="1.4"/><path d="M6 10.2 8.6 13l5.4-6" fill="none" stroke="#E8C9B0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Brand-neutral creative — your voice, your devices
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Simple on purpose</p>
+          <h2>How it works</h2>
+          <p>Three steps, no monthly software to learn, and no content is produced until the month is paid.</p>
+        </div>
+        <div class="steps">
+          <article class="card">
+            <div class="num">01</div>
+            <h3>Pick a plan and pay upfront</h3>
+            <p>Choose Starter or Pro and complete a Stripe Payment Link before any monthly pack is produced. Billing is auto-renewing and monthly. Cancel anytime.</p>
+          </article>
+          <article class="card">
+            <div class="num">02</div>
+            <h3>Share your clinic details and photos</h3>
+            <p>Logo, colors, services, hours, booking link, and a few photos of your space and devices. We write in your voice — not a generic template, and never someone else’s brand.</p>
+          </article>
+          <article class="card">
+            <div class="num">03</div>
+            <h3>Receive your ready-to-post monthly pack</h3>
+            <p>Graphics, captions, short-form scripts, and (on Pro) custom video, delivered at the start of the month so you can publish the same day.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="sample-work">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Sample work</p>
+          <h2>A monthly pack, in a clinic’s own voice.</h2>
+          <p>Ready-to-post samples for a fictional clinic — Harborview Wellness Clinic in Austin, TX — so you can judge the style before you start. Your pack uses your name, colors, photos, and voice.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="shot">
+            <div class="shot-label"><span>Education carousel</span><span>Cover · 01 / 04</span></div>
+            <div class="mock mock-edu" role="img" aria-label="Sample carousel cover for Harborview Wellness Clinic in Austin, Texas, titled Why 20 Minutes of Recovery Changes Your Week.">
+              <svg class="mock-art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <circle cx="320" cy="70" r="120" fill="none" stroke="#E4C9A8" stroke-width="0.8" opacity="0.35"/>
+                <circle cx="320" cy="70" r="78" fill="none" stroke="#E4C9A8" stroke-width="0.8" opacity="0.28"/>
+                <circle cx="320" cy="70" r="42" fill="none" stroke="#F6F0E6" stroke-width="1.1" opacity="0.55"/>
+                <circle cx="320" cy="70" r="8" fill="#E4C9A8" opacity="0.9"/>
+                <path d="M-20 430 C80 360, 180 470, 280 400 S430 430, 460 370" fill="none" stroke="#2C6A58" stroke-width="40" opacity="0.25"/>
+              </svg>
+              <div class="mock-inner">
+                <p class="mock-kicker">Full-body light &amp; recovery</p>
+                <p class="mock-title">Why 20 Minutes of Recovery Changes Your Week</p>
+                <p class="mock-sub">A short, consistent midweek session — and a calmer way to close the day.</p>
+                <div class="mock-foot">
+                  <span>Harborview Wellness Clinic</span>
+                  <span>Austin, TX</span>
+                </div>
+                <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <p class="shot-note">Carousel cover. The next slides would unpack the routine, what a session feels like, and a soft booking ask.</p>
+          </article>
+
+          <article class="shot">
+            <div class="shot-label"><span>Seasonal wellness</span><span>Feed post</span></div>
+            <div class="mock mock-season" role="img" aria-label="Sample seasonal wellness post for Harborview Wellness Clinic in Austin, Texas, about keeping a midweek stress-recovery window.">
+              <svg class="mock-leaves" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <path d="M40 40 C90 80, 70 150, 30 190" fill="none" stroke="#C17A4A" stroke-width="1.2" opacity="0.55"/>
+                <path d="M40 90 C62 100, 78 86, 92 64 C70 78, 52 86, 40 90Z" fill="#C17A4A" opacity="0.55"/>
+                <path d="M58 112 C82 118, 100 100, 112 78 C86 96, 68 108, 58 112Z" fill="#8A4B2A" opacity="0.4"/>
+                <path d="M360 430 C310 400, 330 340, 380 300" fill="none" stroke="#8A4B2A" stroke-width="1.2" opacity="0.35"/>
+                <path d="M352 388 C328 372, 322 348, 330 322 C338 350, 346 370, 352 388Z" fill="#C17A4A" opacity="0.4"/>
+                <path d="M330 410 C300 392, 292 362, 306 334 C308 366, 318 392, 330 410Z" fill="#8A4B2A" opacity="0.32"/>
+              </svg>
+              <div class="mock-inner">
+                <p class="mock-kicker">This season · Stress recovery</p>
+                <p class="mock-title">When the calendar fills up, keep a window for yourself.</p>
+                <p class="mock-sub">A quiet midweek recovery session — warmth, still time, and a reset before the weekend arrives.</p>
+                <span class="mock-cta">Book your midweek reset</span>
+                <div class="mock-foot">
+                  <span>Harborview Wellness Clinic</span>
+                  <span>Austin, TX</span>
+                </div>
+              </div>
+            </div>
+            <p class="shot-note">Patient-friendly seasonal post. Soft booking language, no medical claims, easy to publish as-is.</p>
+          </article>
+
+          <article class="shot">
+            <div class="shot-label"><span>Short-form reel</span><span>15–20 seconds</span></div>
+            <div class="mock mock-reel" role="img" aria-label="Sample short-form reel storyboard and caption for Harborview Wellness Clinic in Austin, Texas, with studio-grade HD visuals and a natural male voiceover.">
+              <div class="beats">
+                <div class="beat">
+                  <div class="beat-time">Hook · 0–3s</div>
+                  <h4>Twenty minutes. That’s the whole ask.</h4>
+                  <p>Open on calm studio light and a still room. No rush, no hard sell.</p>
+                </div>
+                <div class="beat">
+                  <div class="beat-time">Benefit · 3–12s</div>
+                  <h4>A midweek window your calendar can keep.</h4>
+                  <p>Voiceover on recovery, consistency, and how the evening feels after a session.</p>
+                </div>
+                <div class="beat">
+                  <div class="beat-time">Ask · 12–20s</div>
+                  <h4>Reserve your session at Harborview.</h4>
+                  <p>Close on the clinic name, Austin, and a clear booking line.</p>
+                </div>
+              </div>
+              <p class="reel-caption"><strong>Caption preview:</strong> Twenty minutes is enough to reset the middle of your week. Studio-grade HD visuals and a natural male voiceover, tailored to Harborview’s pace — and matched to each clinic’s style when we make yours.</p>
+            </div>
+            <p class="shot-note">Storyboard plus caption. Pro packs include finished video in the clinic’s look and tone.</p>
+          </article>
+
+          <article class="shot">
+            <div class="shot-label"><span>Real client work: AzureWave Medical Services</span><span>30s · 16:9</span></div>
+            <div class="shot-player shot-player-16x9">
+              <video controls preload="none" playsinline poster="assets/posters/AzureWave-Superhuman-Leap-30s-v3-1080p-poster.jpg" aria-label="Superhuman Protocol film for AzureWave Medical Services, a real Meridian Clinic Media client in Cocoa Beach, Florida.">
+                <source src="assets/videos/AzureWave-Superhuman-Leap-30s-v3-1080p-web.mp4" type="video/mp4">
+              </video>
+            </div>
+            <p class="shot-note">A 30-second Superhuman Protocol™ film for AzureWave Medical Services. Cocoa Beach’s only Superhuman Protocol™ by Da Vinci Medical. About 45 minutes, physician-supervised. $39 trial, new clients, one time.</p>
+          </article>
+
+          <article class="shot">
+            <div class="shot-label"><span>Real client work: AzureWave Medical Services</span><span>Red light · 1:1</span></div>
+            <div class="shot-player shot-player-1x1">
+              <video controls preload="none" playsinline poster="assets/posters/AzureWave-RL29-1x1-v4-website-poster.jpg" aria-label="Red light therapy promo for AzureWave Medical Services, a real Meridian Clinic Media client in Cocoa Beach, Florida.">
+                <source src="assets/videos/AzureWave-RL29-1x1-v4-website-web.mp4" type="video/mp4">
+              </video>
+            </div>
+            <p class="shot-note">Red light / TheraLight 360i (PEMF included) promo produced for AzureWave Medical Services. Everyone is welcome for red light and wellness. Your primary care stays your choice.</p>
+          </article>
+        </div>
+
+        <article class="email-preview" aria-label="Sample patient-education email for Harborview Wellness Clinic in Austin, Texas.">
+          <div class="email-chrome">
+            <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            Patient education email
+          </div>
+          <div class="email-meta">
+            <div><span class="email-k">From</span><span>Harborview Wellness Clinic &lt;hello@harborviewwellness.example&gt;</span></div>
+            <div><span class="email-k">To</span><span>First-time guest</span></div>
+            <div><span class="email-k">Subject</span><span class="email-subject">You already know how that first session felt</span></div>
+          </div>
+          <div class="email-body">
+            <p>Hi Maya —</p>
+            <p>Thank you for coming in last week. If the quieter evening that followed is something you’d like more than once, a four-session recovery package is the simplest way to keep that window on your calendar.</p>
+            <p>Most first-time guests tell us the difference is consistency — a midweek session they can actually keep — not a one-off visit. If you’d like help choosing a package, just reply to this email or book your next four sessions with us.</p>
+            <p class="email-signoff">Warmly,<br><strong>The Harborview team</strong><br>Austin, TX</p>
+          </div>
+        </article>
+
+        <p class="gallery-fine">The Harborview mockups are samples for a fictional out-of-state clinic, used only to show style. Those deliverables are brand-neutral: we never use manufacturer names, marks, or stock device photos. The AzureWave Medical Services videos are real client work for Dr. Cynthia Ham’s practice in Cocoa Beach, Florida. Want a version in your clinic’s voice? Request a free custom sample.</p>
+      </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Founding client pricing</p>
+          <h2>Two plans. Paid upfront. Cancel anytime.</h2>
+          <p>Founding prices for the first clinics. Every paid month is billed in advance via Stripe before that month’s pack is made.</p>
+        </div>
+        <div class="plans">
+          <article class="plan">
+            <div class="tag">Starter</div>
+            <div class="price">$149<span>/mo</span></div>
+            <p class="plan-lead">For owner-operated studios that will post themselves and want a reliable monthly cadence.</p>
+            <ul class="features">
+              <li>12 ready-to-post branded social graphics with captions</li>
+              <li>Square and vertical crops for Facebook, Instagram, and Reels</li>
+              <li>4 short-form video scripts / reel outlines (15–30 seconds)</li>
+              <li>Meta and Nextdoor ad-copy templates</li>
+            </ul>
+            <a class="btn" href="mailto:hello@meridianclinicmedia.com?subject=Starter%20plan%20inquiry">Ask about Starter</a>
+          </article>
+          <article class="plan featured">
+            <div class="tag">Pro</div>
+            <div class="price">$299<span>/mo</span></div>
+            <p class="plan-lead">For clinics with memberships or packages that want fresh video every month, without hiring a local crew.</p>
+            <ul class="features">
+              <li>Everything in Starter</li>
+              <li>2–4 custom-branded 30–60 second promo videos each month</li>
+              <li>Videos use your logo, phone, city, and hours</li>
+              <li>Monthly Google / Meta ad refresh recommendations</li>
+            </ul>
+            <a class="btn" href="mailto:hello@meridianclinicmedia.com?subject=Pro%20plan%20inquiry">Ask about Pro</a>
+          </article>
+        </div>
+        <p class="billing-note">Upfront monthly billing through a Stripe Payment Link. Auto-renews each month. Cancel anytime — no annual contract required.</p>
+      </div>
+    </section>
+
+    <section id="included">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">What’s included</p>
+          <h2>Brand-neutral content, in your clinic’s voice, for your devices.</h2>
+          <p>We never use manufacturer trademarks or stock device photos. The pack should look like it came from your front desk, not from a catalog.</p>
+        </div>
+        <div class="included">
+          <article class="card include">
+            <h3>Your voice, not a template</h3>
+            <p>Captions, hooks, and booking asks are written from your services, hours, and tone. If you already have phrases your patients recognize, we use them.</p>
+          </article>
+          <article class="card include">
+            <h3>Your devices, described your way</h3>
+            <p>We work from the language and photos you provide. No borrowed brand names, no manufacturer artwork, and no creative that could be confused with someone else’s equipment.</p>
+          </article>
+          <article class="card include">
+            <h3>Ready to publish</h3>
+            <p>Each month’s pack is organized so you can post the same day: graphics, captions, scripts, and — on Pro — finished videos.</p>
+          </article>
+          <article class="card include">
+            <h3>Careful wellness language</h3>
+            <p>Copy stays in general-wellness terms. We don’t write diagnosis, treatment, or cure claims, and we don’t invent results.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="cta-band">
+          <h2>Request a Free Custom Sample</h2>
+          <p>Tell us which treatment or marketing task you’d most like off your plate. We’ll make one custom sample at no cost so you can judge the work before any subscription starts. Monthly packs begin only after upfront payment.</p>
+          <a class="btn" href="mailto:hello@meridianclinicmedia.com?subject=Free%20Custom%20Sample%20Request">Email hello@meridianclinicmedia.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div class="legal">
+        <img class="foot-logo" src="assets/meridian-horizontal-on-light.svg" alt="Meridian Clinic Media" width="113" height="40">
+        Done-for-you monthly social content for cash-pay wellness clinics and medspas.<br>
+        We are a content studio, not a medical practice, and we do not provide clinical services.
+      </div>
+      <div>
+        <a href="mailto:hello@meridianclinicmedia.com">hello@meridianclinicmedia.com</a><br>
+        meridianclinicmedia.com
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
